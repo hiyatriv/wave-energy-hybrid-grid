@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OS junk
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
+
+# Data: keep the folder's README, ignore the big downloaded files
+data/*
+!data/README.md
+
+# Scratch plots
+results/scratch/
