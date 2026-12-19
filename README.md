@@ -125,12 +125,9 @@ years.*
 Requires Python 3 and a free Copernicus Marine account
 (`copernicusmarine login` once; credentials are stored outside this repo).
 
-    pip install -r requirements.txt
-    python src/historical_data.py   # wave data to data/
-    python src/weather_data.py      # solar and wind data to data/
-    python src/analysis.py          # wave statistics to results/
-    python src/hybrid.py            # waves vs solar and wind to results/
-    python src/visualise.py         # figures to results/
+        pip install -r requirements.txt
+    python src/main.py --download   # first run: downloads data, then analyses and plots
+    python src/main.py              # later runs: reuse the downloaded data
 
 ## Files
 
