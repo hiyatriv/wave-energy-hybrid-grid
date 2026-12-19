@@ -36,4 +36,117 @@ devices.
   to the same average, the day-to-day standard deviation of supply from waves
   alone is about 1.3, against 0.72 for wind alone and 0.67 for solar alone.
 - **Cornwall's winter is stormy and uneven.** In January, 10% of Cornwall's
-  3-hourly readings are below
+  3-hourly readings are below 4.1 kW/m and 10% are above 77 kW/m. Kerala's
+  July range is 11.4 to 32.2 kW/m. Cornwall's monthly means also vary much
+  more from year to year than Kerala's.
+
+![Effect of adding wave energy to a baseline supply](results/mix_variability.png)
+
+*Each source is scaled to the same average, then part of a baseline supply is
+replaced with waves. Top row: lower is steadier. Bottom row: higher is better.*
+
+- **Cornwall, solar + wind baseline:** about 20% waves lifts the weakest
+  month from 0.77 to about 0.86 of average supply, but day-to-day
+  variability rises from 0.38 to about 0.44.
+- **Cornwall, solar only:** 30% waves cuts day-to-day variability from 0.67
+  to 0.48 and lifts the weakest month from 0.22 to 0.66. Solar + wind does
+  at least as well on both measures, so wind is the better partner.
+- **Kerala, solar only:** 15% waves reduces day-to-day variability by about
+  16% (0.225 to 0.188) but lowers the weakest month (0.85 to 0.79). Kerala's
+  wind is too weak for the wind-based baselines to be realistic.
+
+![Seasonal wave power](results/seasonal_wave_power.png)
+
+*10-year monthly mean wave power; band = +/-1 standard deviation between
+years.*
+
+### Sanity checks against published work
+
+- Kerala's monsoon share of annual wave energy falls in the 55-65% range
+  reported in a ship-observation study of wave power around the Indian coast
+  ("Distribution of Deep Water Wave Power Around the Indian Coast Based on
+  Ship Observations").
+- Cornwall's winter-to-summer ratio (about 6) is consistent with UK
+  assessments reporting winter wave power up to about 7 times summer (Carbon
+  Trust, 2005).
+
+## Method
+
+- **Waves:** Copernicus Marine global wave multi-year product, dataset
+  `cmems_mod_glo_wav_my_0.2deg_PT3H-i`, version 202411; 0.2 degree grid,
+  3-hourly; significant wave height (`VHM0`) and mean energy period
+  (`VTM10`). Model output, not measurements.
+- **Wave power:** $P = 0.49\,H_s^2\,T_e$ in kW per metre of wave front, where
+  $H_s$ is significant wave height (m) and $T_e$ is energy period (s).
+- **Solar and wind:** Open-Meteo Historical Weather API (ERA5 reanalysis,
+  0.25 degree), hourly surface solar radiation and 100 m wind speed, sea grid
+  cell. Solar is radiation divided by 1000 W/m2; wind goes through a generic
+  turbine curve (cut-in 3 m/s, rated 12 m/s, cut-out 25 m/s).
+- **Sites:** nearest ocean grid point to each target. Cornwall UK: 50.0 N,
+  5.6 W (open water south of the peninsula, **not** the most energetic
+  north-coast sites). Kerala India: 8.4 N, 76.8 E.
+- **Analysis:** everything is averaged to daily values. Seasonal
+  correlations use the 12 monthly means. Day-to-day correlations use daily
+  values after removing each calendar month's typical level and spread
+  (Spearman). The mix test scales each source to an average of 1 so that
+  every mix delivers the same total energy.
+
+## Limitations
+
+- **Modelled data, not validated** against buoy measurements.
+- **Absolute power depends on the period variable.** Using the shorter mean
+  zero-crossing period (`VTM02`) instead of `VTM10` lowers wave power by
+  about 27-34%, without changing the seasonal patterns.
+- **Waves and wind are probably not independent.** The wave product is likely
+  driven by ERA5 winds, as is the wind data, which would make wave-wind
+  correlations look tighter than in reality. Not yet checked.
+- **Equal-energy scaling ignores resource quality.** It treats weak wind
+  (Kerala) as if it could simply be scaled up, and ignores cost.
+- **Daily averages hide the night,** which flatters solar. Results are about
+  seasonal and day-to-day behaviour, not hour by hour.
+- **Wave output is assumed proportional to wave power,** with no device
+  limits, and the wind curve is generic.
+- **One point per site.** Cornwall's resource differs a lot between its north
+  and south coasts, so these numbers describe this point, not Cornwall.
+- **Kerala solar** comes from one source (ERA5) and may understate the
+  monsoon cloud effect. Not cross-checked.
+- **Ten years** supports the seasonal pattern but not trend claims.
+
+## Next steps
+
+- [ ] Validate waves against measured buoy data at one site
+- [ ] Check how much of the wave-wind correlation comes from shared ERA5 forcing
+- [ ] Cross-check Kerala solar against a second dataset
+- [ ] Test sensitivity to the wind curve and to capping wave output in storms
+- [ ] Add a second, north-coast Cornwall point
+
+## How to run
+
+Requires Python 3 and a free Copernicus Marine account
+(`copernicusmarine login` once; credentials are stored outside this repo).
+
+    pip install -r requirements.txt
+    python src/historical_data.py   # wave data to data/
+    python src/weather_data.py      # solar and wind data to data/
+    python src/analysis.py          # wave statistics to results/
+    python src/hybrid.py            # waves vs solar and wind to results/
+    python src/visualise.py         # figures to results/
+
+## Files
+
+- `src/historical_data.py`, `src/weather_data.py`: download data
+- `src/model.py`: wave power formula
+- `src/analysis.py`: monthly wave statistics
+- `src/hybrid.py`: comparison of waves with solar and wind
+- `src/visualise.py`: figures
+- `results/`: output tables and figures (`data/` is not committed; run the
+  download scripts to recreate it)
+
+## Data sources and credits
+
+Wave data: E.U. Copernicus Marine Service Information. Solar and wind data:
+Open-Meteo.com, based on ERA5 reanalysis (Copernicus Climate Change Service).
+
+## License
+
+MIT
