@@ -10,10 +10,9 @@ from model import calculate_historical_power
 
 DATASET_ID = "cmems_mod_glo_wav_my_0.2deg_PT3H-i"
 
-# VTM02 is the mean zero-crossing period, which is shorter than the energy
-# period the power formula wants, so power is probably underestimated.
-# If the dataset also offers "VTM10", switch to it.
-PERIOD_VARIABLE = "VTM02"
+# VTM10 is the energy period (Tm-10), recommended by
+# Copernicus Marine for wave-energy flux calculations.
+PERIOD_VARIABLE = "VTM10"
 
 # Test with ONE year first (e.g. 2024), then widen. Long ranges are slow.
 START = "2015-01-01T00:00:00"

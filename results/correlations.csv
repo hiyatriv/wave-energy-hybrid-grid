@@ -1,0 +1,5 @@
+location,timescale,wave_vs_solar,wave_vs_wind,solar_vs_wind
+Cornwall UK,seasonal (12 monthly means),-0.905,0.982,-0.947
+Cornwall UK,day-to-day (monthly anomalies),-0.18,0.658,-0.226
+Kerala India,seasonal (12 monthly means),-0.491,0.989,-0.444
+Kerala India,day-to-day (monthly anomalies),-0.193,0.214,0.021

@@ -1,30 +1,42 @@
-from data import get_wave_data
-from model import estimate_daily_energy
-import pandas as pd
 
-results = []
+"""Run the complete historical wave-energy research pipeline."""
 
-locations = {
-    "Cornwall UK": (50.1, -5.5),
-}
+from historical_data import fetch_all
+from analysis import run_analysis
+from visualise import plot_seasonal_cycle, plot_within_month_spread
 
-for location, (lat, lon) in locations.items():
-    df = get_wave_data(lat, lon)
-    avg_power, total_energy = estimate_daily_energy(df)
-    
-    print(f"\n----- {location} -----")
-    print(df[["time", "wave_height", "wave_period", "wave_power_kw"]])
-    print(f"Average wave power: {avg_power} kW/m")
-    print(f"Total energy: {total_energy} kWh/m")
-    
-    df["location"] = location
-    df["avg_power_kw"] = avg_power
-    df["total_energy_kwh"] = total_energy
-    results.append(df)
 
-all_data = pd.concat(results, ignore_index=True)
+def main():
+    print("=" * 60)
+    print("WAVE ENERGY HYBRID GRID RESEARCH")
+    print("=" * 60)
 
-all_data.to_csv("wave_energy_historical_2025_2026.csv", index=False)
-all_data.to_excel("wave_energy_historical_2025_2026.xlsx", index=False)
+    # Step 1: Download historical Copernicus wave data
+    print("\nSTEP 1: Downloading historical data...")
+    df = fetch_all()
 
-print("\nData saved to CSV and Excel!")
+    if df is None or df.empty:
+        raise RuntimeError(
+            "No historical data was downloaded. "
+            "Check the data connection and dataset availability."
+        )
+
+    print(f"\nSuccessfully downloaded {len(df)} observations.")
+
+    # Step 2: Analyse the data
+    print("\nSTEP 2: Analysing wave power...")
+    monthly, spread = run_analysis()
+
+    # Step 3: Generate figures
+    print("\nSTEP 3: Generating visualisations...")
+    plot_seasonal_cycle()
+    plot_within_month_spread()
+
+    print("\n" + "=" * 60)
+    print("RESEARCH PIPELINE COMPLETED")
+    print("=" * 60)
+    print("Check the results/ folder for CSV files and figures.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,25 @@
+month,location,wave,solar,wind
+1,Cornwall UK,1.728,0.281,1.251
+2,Cornwall UK,1.969,0.517,1.366
+3,Cornwall UK,1.36,0.897,1.194
+4,Cornwall UK,0.635,1.433,0.83
+5,Cornwall UK,0.466,1.728,0.717
+6,Cornwall UK,0.335,1.779,0.655
+7,Cornwall UK,0.322,1.701,0.692
+8,Cornwall UK,0.418,1.42,0.735
+9,Cornwall UK,0.552,1.016,0.872
+10,Cornwall UK,0.952,0.643,1.037
+11,Cornwall UK,1.423,0.339,1.274
+12,Cornwall UK,1.891,0.223,1.397
+1,Kerala India,0.355,1.077,0.155
+2,Kerala India,0.377,1.196,0.208
+3,Kerala India,0.439,1.218,0.247
+4,Kerala India,0.612,1.154,0.36
+5,Kerala India,1.142,0.924,1.219
+6,Kerala India,1.933,0.908,2.084
+7,Kerala India,2.283,0.919,2.863
+8,Kerala India,1.784,0.958,2.366
+9,Kerala India,1.273,0.97,1.497
+10,Kerala India,0.86,0.908,0.55
+11,Kerala India,0.477,0.848,0.203
+12,Kerala India,0.42,0.932,0.183
