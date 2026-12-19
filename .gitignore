@@ -237,3 +237,9 @@ data/*
 results/scratch/
 
 archive/
+*.xlsx
+.vscode/
+.DS_Store
+data/*
+!data/README.md
+results/scratch/

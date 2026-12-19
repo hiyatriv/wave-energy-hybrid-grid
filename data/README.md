@@ -1,0 +1,1 @@
+Downloaded by src/historical_data.py. Not committed; run that script to recreate.
